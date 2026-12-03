@@ -13,29 +13,38 @@
     <link rel="stylesheet" href="css/style.css">
 
     <!-- Tipografía -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Iconos -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
 </head>
 
 <body>
     <main class="container">
         <section class="card">
-            <!-- Foto y presentación -->
-            <img src="./img/noe circ.svg" alt="Noelia García" class="avatar">
-            <h1>Noelia García</h1>
-            <p class="welcome">✨ Bienvenidos a mi rincón digital</p>
-            <p class="info">📍 Bahía Blanca 🇦🇷 • ✈️ Turismo • 💻 Tecnología • ✍️ Creatividad</p>
-            <p class="description">Explorá mis proyectos, redes y publicaciones favoritas.</p>
+            <!-- Cabecera -->
+            <header class="profile-header">
+                <div class="avatar-wrapper">
+                    <img src="./img/noe circ.svg" alt="Noelia García" class="avatar">
+                    <span class="status-dot" title="Disponible para proyectos"></span>
+                </div>
+                <h1>Noelia García</h1>
+                <p class="welcome">✨ Bienvenidos a mi rincón digital</p>
+                <div class="tags">
+                    <span>📍 Bahía Blanca 🇦🇷</span>
+                    <span>✈️ Turismo</span>
+                    <span>💻 Tech</span>
+                    <span>✍️ Creatividad</span>
+                </div>
+                <p class="description">Explorá mis proyectos, redes y publicaciones favoritas.</p>
+            </header>
 
- <!-- Sección Turismo -->
+            <!-- Sección Turismo -->
             <div class="section-group section-tourism">
                 <h2 class="section-title">Turismo <span>✈️</span></h2>
                 <div class="bento-grid">
-                    <!-- Revista destacada a ancho completo -->
                     <a href="URL_DE_TU_REVISTA" target="_blank" rel="noopener noreferrer" class="bento-item featured span-2">
                         <span class="badge new">Nuevo</span>
                         <i class="fas fa-book-open"></i>
@@ -45,41 +54,53 @@
                         </div>
                     </a>
                 </div>
+            </div>
 
             <!-- Sección Tecnología -->
-            <div class="section-tech">
-                <h2 class="section-title">Tecnología 💻</h2>
-                <div class="buttons grid">
-                    <a href="https://noeliapaolagarciao.github.io/Portfolio/" target="_blank">
+            <div class="section-group section-tech">
+                <h2 class="section-title">Tecnología <span>💻</span></h2>
+                <div class="bento-grid">
+                    <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="bento-item">
                         <i class="fas fa-briefcase"></i>
-                        <span>Portfolio</span>
+                        <div class="item-text">
+                            <span class="title">Portfolio</span>
+                            <span class="subtitle">Web & Salesforce</span>
+                        </div>
                     </a>
-                    <a href="https://www.linkedin.com/in/noeliapgarcia/" target="_blank">
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="bento-item">
                         <i class="fab fa-linkedin"></i>
-                        <span>LinkedIn</span>
+                        <div class="item-text">
+                            <span class="title">LinkedIn</span>
+                            <span class="subtitle">Perfil profesional</span>
+                        </div>
                     </a>
-                    <a href="https://instagram.com/soynoelia.garcia/" target="_blank">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="bento-item span-2">
                         <i class="fab fa-instagram"></i>
-                        <span>Instagram Profesional</span>
+                        <div class="item-text">
+                            <span class="title">Instagram Profesional</span>
+                            <span class="subtitle">@soynoelia.garcia • Turismo y Tech</span>
+                        </div>
                     </a>
                 </div>
             </div>
 
             <!-- Sección Creatividad -->
-            <div class="section-creativity">
-                <h2 class="section-title">Creatividad ✨</h2>
-                <div class="buttons grid">
-                    <a href="https://substack.com/@noepgarcia" target="_blank">
+            <div class="section-group section-creativity">
+                <h2 class="section-title">Creatividad <span>✨</span></h2>
+                <div class="bento-grid">
+                    <a href="https://substack.com" target="_blank" rel="noopener noreferrer" class="bento-item">
                         <i class="fas fa-pen-nib"></i>
-                        <span>Substack</span>
+                        <div class="item-text">
+                            <span class="title">Substack</span>
+                            <span class="subtitle">Artículos y proceso</span>
+                        </div>
                     </a>
-                    <a href="https://payhip.com/b/DRJZP" target="_blank">
+                    <a href="https://payhip.com" target="_blank" rel="noopener noreferrer" class="bento-item">
                         <i class="fas fa-book"></i>
-                        <span>La maleta azul (cuento)</span>
-                    </a>
-                    <a href="https://noeliapaolagarciao.github.io/chain_of_links/" target="_blank">
-                        <i class="fas fa-link"></i>
-                        <span>Chain of Links</span>
+                        <div class="item-text">
+                            <span class="title">La maleta azul</span>
+                            <span class="subtitle">Cuento infantil</span>
+                        </div>
                     </a>
                 </div>
             </div>
