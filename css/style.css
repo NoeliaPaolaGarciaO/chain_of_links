@@ -27,7 +27,6 @@ body {
     align-items: center;
     padding: 35px 18px;
     background-color: var(--bg-dark);
-    /* Luces Aurora de fondo */
     background-image: 
         radial-gradient(circle at 15% 15%, rgba(61, 77, 136, 0.55) 0%, transparent 45%),
         radial-gradient(circle at 85% 30%, rgba(155, 121, 205, 0.4) 0%, transparent 45%),
@@ -118,7 +117,6 @@ h1 {
     margin-bottom: 14px;
 }
 
-/* Píldoras de etiquetas */
 .tags {
     display: flex;
     flex-wrap: wrap;
@@ -198,8 +196,7 @@ h1 {
     overflow: hidden;
 }
 
-/* Flecha diagonal sutil en esquina */
-.bento-item:not(.disabled)::after {
+.bento-item::after {
     content: "↗";
     position: absolute;
     top: 14px;
@@ -209,14 +206,14 @@ h1 {
     transition: transform 0.3s ease, color 0.3s ease;
 }
 
-.bento-item:not(.disabled):hover {
+.bento-item:hover {
     transform: translateY(-4px);
     background: rgba(155, 121, 205, 0.14);
     border-color: rgba(188, 247, 236, 0.5);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
 }
 
-.bento-item:not(.disabled):hover::after {
+.bento-item:hover::after {
     transform: translate(3px, -3px);
     color: var(--accent);
 }
@@ -231,7 +228,7 @@ h1 {
     transition: transform 0.3s ease;
 }
 
-.bento-item:not(.disabled):hover i {
+.bento-item:hover i {
     transform: scale(1.1);
 }
 
@@ -255,43 +252,25 @@ h1 {
 }
 
 /* ==========================
-   ESTADOS ESPECIALES (QA / UX)
+   TARJETA DESTACADA (REVISTA)
 ========================== */
-/* Tarjeta destacada (Revista) */
 .bento-item.featured {
     background: linear-gradient(135deg, rgba(61, 77, 136, 0.45), rgba(155, 121, 205, 0.35));
     border: 1px solid rgba(188, 247, 236, 0.45);
 }
 
-/* Tarjeta deshabilitada (Destinos sin link) */
-.bento-item.disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-    border-style: dashed;
-}
-
-/* Etiquetas (Badges) */
-.badge {
+.badge.new {
     position: absolute;
     top: 14px;
-    right: 14px;
+    right: 36px;
     font-size: 0.65rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     padding: 3px 8px;
     border-radius: 6px;
-}
-
-.badge.new {
     background: var(--accent);
     color: #0B0F19;
-    right: 34px; /* Deja espacio a la flecha ↗ */
-}
-
-.badge.soon {
-    background: rgba(255, 255, 255, 0.12);
-    color: var(--text-muted);
 }
 
 /* ==========================
