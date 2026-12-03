@@ -1,3 +1,5 @@
+@import url('https://cloudflare.com');
+
 /* ==========================
    VARIABLES Y RESET
 ========================== */
@@ -223,11 +225,11 @@ h1 {
 
 /* Contenedor de ícono corregido para QA */
 .bento-item i {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
     width: 42px;
     height: 42px;
+    line-height: 42px;
+    text-align: center;
     font-size: 1.25rem;
     color: #FFFFFF;
     background: linear-gradient(135deg, var(--primary), var(--secondary));
