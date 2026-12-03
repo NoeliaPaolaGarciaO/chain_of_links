@@ -1,6 +1,15 @@
 /* ==========================
-   RESET
+   VARIABLES Y RESET
 ========================== */
+:root {
+    --primary: #3D4D88;
+    --secondary: #9B79CD;
+    --accent: #BCF7EC;
+    --text-light: #FAF9F7;
+    --glass-bg: rgba(24, 30, 56, 0.45); /* Fondo más oscuro para mejor contraste */
+    --glass-border: rgba(255, 255, 255, 0.22);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -13,10 +22,11 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 25px;
-    background: linear-gradient(135deg, #3D4D88 0%, #9B79CD 50%, #BCF7EC 100%);
+    padding: 30px 20px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 55%, var(--accent) 100%);
     background-attachment: fixed;
-    color: #FAF9F7;
+    color: var(--text-light);
+    -webkit-font-smoothing: antialiased;
 }
 
 /* ==========================
@@ -24,76 +34,96 @@ body {
 ========================== */
 .container {
     width: 100%;
-    max-width: 520px;
+    max-width: 540px;
+    animation: fadeUp 0.8s ease-out;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .card {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 28px;
-    padding: 40px 30px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--glass-border);
+    border-radius: 32px;
+    padding: 45px 32px;
     text-align: center;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
 }
 
 /* ==========================
    FOTO
 ========================== */
 .avatar {
-    width: 140px;
-    height: 140px;
+    width: 135px;
+    height: 135px;
     object-fit: cover;
     border-radius: 50%;
-    border: 4px solid #BCF7EC;
-    margin-bottom: 20px;
-    transition: 0.4s;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 25px rgba(188, 247, 236, 0.35);
+    margin-bottom: 18px;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
 }
 
 .avatar:hover {
-    transform: scale(1.08) rotate(2deg);
+    transform: scale(1.07) rotate(3deg);
+    box-shadow: 0 0 35px rgba(188, 247, 236, 0.6);
 }
 
 /* ==========================
    TEXTOS
 ========================== */
 h1 {
-    font-size: 2.2rem;
+    font-size: 2.1rem;
     font-weight: 700;
-    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
 }
 
 .welcome {
-    color: #BCF7EC;
+    color: var(--accent);
     font-size: 1.05rem;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-weight: 500;
 }
 
 .info {
-    color: #FAF9F7;
+    font-size: 0.92rem;
+    color: rgba(250, 249, 247, 0.9);
     line-height: 1.6;
     margin-bottom: 12px;
 }
 
 .description {
-    color: #FAF9F7;
+    font-size: 0.95rem;
+    color: rgba(250, 249, 247, 0.85);
     line-height: 1.6;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
+    max-width: 440px;
+    margin-inline: auto;
 }
 
 /* ==========================
    SECCIONES TEMÁTICAS
 ========================== */
 .section-title {
-    font-size: 1rem;
+    font-size: 0.9rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    margin: 25px 0 15px;
-    padding-bottom: 6px;
-    border-bottom: 2px solid rgba(255,255,255,0.25);
-    color: #BCF7EC; /* mismo color para todas las secciones */
+    letter-spacing: 1.5px;
+    margin: 28px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(188, 247, 236, 0.25);
+    color: var(--accent);
 }
 
 /* ==========================
@@ -101,8 +131,13 @@ h1 {
 ========================== */
 .buttons.grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+/* Si una sección tiene 1 o 3 botones, el último ocupa todo el ancho para que no quede hueco */
+.buttons.grid a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
 }
 
 .buttons.grid a {
@@ -110,65 +145,115 @@ h1 {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 22px;
-    border-radius: 18px;
+    padding: 20px 16px;
+    border-radius: 20px;
     text-decoration: none;
-    color: #FAF9F7;
-    background: linear-gradient(135deg, #3D4D88, #9B79CD);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-    transition: transform 0.3s, box-shadow 0.3s, background-position 0.5s;
-    background-size: 200% 200%;
+    color: var(--text-light);
+    background: linear-gradient(135deg, rgba(61, 77, 136, 0.85), rgba(155, 121, 205, 0.85));
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s, border-color 0.3s;
     position: relative;
     overflow: hidden;
 }
 
-/* Ícono grande */
-.buttons.grid a i {
-    font-size: 1.8rem;
-    margin-bottom: 10px;
-    transition: transform 0.35s;
-    color: #BCF7EC; /* íconos en aqua */
+/* Brillo sutil al pasar el mouse */
+.buttons.grid a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(188, 247, 236, 0.18), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
 }
 
-/* Texto */
+.buttons.grid a:hover::before {
+    opacity: 1;
+}
+
+/* Ícono */
+.buttons.grid a i {
+    font-size: 1.7rem;
+    margin-bottom: 10px;
+    transition: transform 0.35s ease;
+    color: var(--accent);
+}
+
+/* Texto del botón */
 .buttons.grid a span {
+    font-size: 0.95rem;
     font-weight: 600;
     text-align: center;
+    line-height: 1.3;
+    z-index: 1;
 }
 
 /* Hover dinámico */
 .buttons.grid a:hover {
-    background-position: right center;
-    transform: translateY(-6px) scale(1.05);
-    box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
 }
 
 .buttons.grid a:hover i {
-    transform: rotate(-8deg) scale(1.2);
+    transform: rotate(-6deg) scale(1.15);
+}
+
+/* Efecto feedback al hacer clic (ideal para móviles) */
+.buttons.grid a:active {
+    transform: scale(0.97);
 }
 
 /* ==========================
-   EFECTO AVIÓN ✈️
+   EFECTO AVIÓN ✈️ (SOLO EN TURISMO)
 ========================== */
-.buttons.grid a::after {
+.section-tourism .buttons.grid a::after {
     content: "✈️";
     position: absolute;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     opacity: 0;
     right: -20px;
     top: 10px;
-    transition: all 0.5s ease;
+    transition: all 0.4s ease;
 }
 
-.buttons.grid a:hover::after {
+.section-tourism .buttons.grid a:hover::after {
     opacity: 1;
-    right: 10px;
+    right: 12px;
 }
 
 /* ==========================
-   RESPONSIVE
+   RESPONSIVE (MÓVILES)
 ========================== */
-@media(max-width:768px) {
+@media (max-width: 480px) {
+    .card {
+        padding: 32px 20px;
+        border-radius: 24px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
     .buttons.grid {
         grid-template-columns: 1fr;
+    }
+
+    .buttons.grid a {
+        flex-direction: row; /* En celular quedan más cómodos tipo lista horizontal */
+        justify-content: flex-start;
+        padding: 16px 20px;
+        gap: 14px;
+    }
+
+    .buttons.grid a i {
+        margin-bottom: 0;
+        font-size: 1.4rem;
+        width: 28px;
+        text-align: center;
+    }
+
+    .buttons.grid a span {
+        text-align: left;
+    }
+}
